@@ -1,0 +1,29 @@
+package com.Yuxuan.cm.common.config.shiro;
+
+import org.apache.shiro.authc.AuthenticationToken;
+
+/**
+ * 实现shiro的AuthenticationToken接口的类JwtToken
+ *
+ * @author: Yuxuan
+ * @Date: 2026-2-4
+ */
+public class JwtToken implements AuthenticationToken {
+
+    private String token;
+
+    public JwtToken(String token) {
+        this.token = token;
+    }
+
+    @Override
+    public Object getPrincipal() {
+        return token;
+    }
+
+    @Override
+    public Object getCredentials() {
+        return token;
+    }
+
+}
